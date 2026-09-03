@@ -131,6 +131,36 @@
       height: 100%;
       object-fit: contain;
       background: #000;
+      display: block;
+    }
+
+    .video-full {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px;
+      text-align: center;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      display: none;
+    }
+    .video-full a {
+      display: inline-block;
+      padding: 10px 22px;
+      background: #ff0000;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(255,0,0,0.4);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .video-full a:hover {
+      background: #e00000;
+      box-shadow: 0 0 30px rgba(255,0,0,0.6);
     }
 
     .video-thumb .play {
@@ -175,6 +205,28 @@
     .video-info p {
       font-size: 0.8rem;
       color: rgba(255,255,255,0.35);
+    }
+
+    .ver-completo {
+      display: block;
+      margin: 0 16px 14px;
+      padding: 12px 0;
+      text-align: center;
+      background: #ff0000;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .ver-completo:hover {
+      background: #e00000;
+      box-shadow: 0 0 20px rgba(255,0,0,0.5);
+      transform: translateY(-1px);
     }
 
     @media (max-width: 600px) {
@@ -556,18 +608,24 @@
       <h2>Mis <span>Videos</span></h2>
       <div class="videos-grid">
         <div class="video-card">
-          <video class="video-thumb" src="videos/camila/IMG_6040.mp4" poster="videos/camila/thumbs/IMG_6040.jpg" controls playsinline preload="none"></video>
+          <div class="video-thumb">
+            <video class="video-thumb" src="videos/camila/IMG_6040.mp4" poster="videos/camila/thumbs/IMG_6040.jpg" controls playsinline preload="none"></video>
+            <div class="video-full"><a href="https://onlyfans.com/strangeroses" target="_blank" rel="noopener">Ver completo</a></div>
+          </div>
           <div class="video-info">
             <h4>Video 1</h4>
-            <p>IMG_6040</p>
           </div>
+          <a href="https://onlyfans.com/strangeroses" target="_blank" rel="noopener" class="ver-completo">Ver completo</a>
         </div>
         <div class="video-card">
-          <video class="video-thumb" src="videos/camila/IMG_2067.mp4" poster="videos/camila/thumbs/IMG_2067.jpg" controls playsinline preload="none"></video>
+          <div class="video-thumb">
+            <video class="video-thumb" src="videos/camila/IMG_2067.mp4" poster="videos/camila/thumbs/IMG_2067.jpg" controls playsinline preload="none"></video>
+            <div class="video-full"><a href="https://onlyfans.com/strangeroses" target="_blank" rel="noopener">Ver completo</a></div>
+          </div>
           <div class="video-info">
             <h4>Video 2</h4>
-            <p>IMG_2067</p>
           </div>
+          <a href="https://onlyfans.com/strangeroses" target="_blank" rel="noopener" class="ver-completo">Ver completo</a>
         </div>
         <div class="video-card">
           <div class="video-thumb">
@@ -642,6 +700,14 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      document.querySelectorAll('video.video-thumb').forEach(function (video) {
+        var overlay = video.parentNode.querySelector('.video-full');
+        if (!overlay) return;
+        video.addEventListener('play', function () { overlay.style.display = 'block'; });
+        video.addEventListener('pause', function () { overlay.style.display = 'none'; });
+        video.addEventListener('ended', function () { overlay.style.display = 'none'; });
+      });
     })();
   </script>
 </body>
