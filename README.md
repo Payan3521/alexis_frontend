@@ -45,7 +45,7 @@ alexis_frontend/
 
 ### Flujo de la página principal (`index.html`)
 
-1. **Hero**: fondo con imagen + título + barra social (Instagram, OnlyFans, Pornhub, Telegram).
+1. **Hero**: fondo con imagen + título + barra social (Instagram, OnlyFans, Telegram).
 2. **Sección Modelos**: tarjetas enlazadas a `modelo1..5.html`. Cada tarjeta tiene:
    - Foto de perfil (`loading="lazy"`).
    - Panel de videos (`.video-panel`) con **miniaturas en imagen** (no `<video>`).
