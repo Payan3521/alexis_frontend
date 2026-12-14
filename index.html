@@ -1187,9 +1187,202 @@
       .footer-inner { flex-direction: column; text-align: center; }
       .footer-nav { flex-wrap: wrap; justify-content: center; }
     }
+
+    /* ===== WELCOME MODAL ===== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 5, 5, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .welcome-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 40px 28px 32px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(26, 10, 12, 0.96) 0%, rgba(10, 10, 10, 0.98) 100%);
+      border: 1px solid rgba(255, 0, 0, 0.3);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 50px rgba(255, 0, 0, 0.14);
+      text-align: center;
+      transform: scale(0.94) translateY(12px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .welcome-overlay.active .welcome-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .welcome-avatar {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle, rgba(255, 0, 0, 0.16) 0%, rgba(15, 15, 15, 0.95) 75%);
+      border: 2px solid rgba(255, 0, 0, 0.55);
+      box-shadow: 0 0 32px rgba(255, 0, 0, 0.28), inset 0 0 20px rgba(255, 0, 0, 0.12);
+    }
+
+    .welcome-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(255, 0, 0, 0.35));
+    }
+
+    .welcome-title {
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ff0000;
+      margin-bottom: 26px;
+      text-shadow: 0 0 24px rgba(255, 0, 0, 0.28);
+    }
+
+    .welcome-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 110, 110, 0.4);
+      background: linear-gradient(135deg, #c80000 0%, #ff1a1a 100%);
+      color: #fff;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(255, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .welcome-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(255, 0, 0, 0.5);
+      filter: brightness(1.08);
+    }
+
+    .welcome-btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .welcome-card { padding: 34px 22px 28px; }
+      .welcome-avatar { width: 120px; height: 120px; }
+      .welcome-title { font-size: 1.3rem; }
+    }
+
+    /* ===== COPY INVITE LINK BUTTON ===== */
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 0, 0, 0.35);
+      background: rgba(255, 0, 0, 0.08);
+      color: rgba(255, 255, 255, 0.78);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .copy-link-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .copy-link-btn:hover {
+      color: #fff;
+      border-color: rgba(255, 0, 0, 0.75);
+      background: rgba(255, 0, 0, 0.18);
+      box-shadow: 0 0 18px rgba(255, 0, 0, 0.28);
+    }
+
+    .copy-link-btn.copied {
+      color: #fff;
+      border-color: rgba(80, 220, 120, 0.7);
+      background: rgba(40, 160, 80, 0.22);
+      box-shadow: 0 0 18px rgba(60, 200, 100, 0.28);
+    }
 </style>
 </head>
 <body>
+  <!-- ===== WELCOME MODAL ===== -->
+  <div class="welcome-overlay" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-avatar">
+        <img src="img/IMG_2197.JPG-removebg-preview.png" alt="Strangeroses">
+      </div>
+      <h2 class="welcome-title" id="welcomeTitle">Strangeroses</h2>
+      <button type="button" class="welcome-btn" id="welcomeEnterBtn">Ir al sitio</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var modal = document.getElementById('welcomeModal');
+      var enterBtn = document.getElementById('welcomeEnterBtn');
+      if (!modal || !enterBtn) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var shouldShow = params.get('ir') === '1';
+
+      if (shouldShow) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeWelcome() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (window.history && window.history.replaceState) {
+          params.delete('ir');
+          var query = params.toString();
+          var cleanUrl = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+          try { window.history.replaceState({}, '', cleanUrl); } catch (e) {}
+        }
+      }
+
+      enterBtn.addEventListener('click', closeWelcome);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeWelcome();
+        }
+      });
+    })();
+  </script>
   <!-- ===== HEADER ===== -->
   <header class="site-header">
     <a href="index.html" class="site-logo"><img src="img/IMG_2197.JPG-removebg-preview.png" alt="Strangeroses"></a>
@@ -1197,6 +1390,10 @@
       <a href="index.html" class="active">Inicio</a>
       <a href="index.html#models">Modelos</a>
       <a href="https://onlyfans.com/strangeroses" target="_blank" rel="noopener">OnlyFans</a>
+      <button type="button" class="copy-link-btn" data-copy-invite aria-label="Copiar link de invitación">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <span>Copiar link</span>
+      </button>
       <div class="nav-social-mobile">
       <a href="https://www.instagram.com/alexus_rey_?igsh=MWJjNDZneHVycjV0cg==" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/logoinstagram-removebg-preview.png" alt="Instagram"></a>
       <a href="https://onlyfans.com/strangeroses" target="_blank" rel="noopener" aria-label="OnlyFans"><img src="img/logoonlyfans-removebg-preview.png" alt="OnlyFans"></a>
@@ -1467,6 +1664,10 @@
         <a href="index.html">Inicio</a>
         <a href="index.html#models">Modelos</a>
         <a href="https://onlyfans.com/strangeroses" target="_blank" rel="noopener">OnlyFans</a>
+        <button type="button" class="copy-link-btn" data-copy-invite aria-label="Copiar link de invitación">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Copiar link</span>
+        </button>
       </nav>
     </div>
     <div class="footer-bottom">
@@ -1511,6 +1712,51 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      function getInviteUrl() {
+        if (window.location.protocol === 'file:') {
+          return window.location.href.split('?')[0].split('#')[0] + '?ir=1';
+        }
+        var path = window.location.pathname.replace(/\/index\.html$/i, '/');
+        return window.location.origin + path + '?ir=1';
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        var input = document.createElement('input');
+        input.value = text;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(input);
+      }
+
+      document.querySelectorAll('[data-copy-invite]').forEach(function (btn) {
+        var timer = null;
+        btn.addEventListener('click', function () {
+          var label = btn.querySelector('span');
+          copyText(getInviteUrl()).then(function () {
+            btn.classList.add('copied');
+            if (label) label.textContent = '¡Link copiado!';
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              btn.classList.remove('copied');
+              if (label) label.textContent = 'Copiar link';
+            }, 2200);
+          });
+        });
+      });
     })();
   </script>
 </body>
