@@ -1337,6 +1337,104 @@
       background: rgba(40, 160, 80, 0.22);
       box-shadow: 0 0 18px rgba(60, 200, 100, 0.28);
     }
+
+    /* ===== APPLE / iOS CONFIRMATION ALERT ===== */
+    .ios-alert-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .ios-alert-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .ios-alert {
+      width: 270px;
+      max-width: calc(100vw - 40px);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(38, 38, 40, 0.88);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      text-align: center;
+      transform: scale(1.12);
+      opacity: 0;
+      transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.18s ease;
+    }
+
+    .ios-alert-overlay.active .ios-alert {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .ios-alert-body {
+      padding: 20px 16px 18px;
+    }
+
+    .ios-alert-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .ios-alert-message {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.08px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .ios-alert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .ios-alert-btn {
+      height: 44px;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 17px;
+      letter-spacing: -0.2px;
+      color: #0a84ff;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s ease;
+    }
+
+    .ios-alert-btn:first-child {
+      border-right: 0.5px solid rgba(255, 255, 255, 0.16);
+      font-weight: 400;
+    }
+
+    .ios-alert-btn:last-child {
+      font-weight: 600;
+    }
+
+    .ios-alert-btn:hover,
+    .ios-alert-btn:active {
+      background: rgba(255, 255, 255, 0.1);
+    }
 </style>
 </head>
 <body>
@@ -1350,11 +1448,27 @@
       <button type="button" class="welcome-btn" id="welcomeEnterBtn">Ir al sitio</button>
     </div>
   </div>
+  <!-- ===== APPLE / iOS CONFIRMATION MODAL ===== -->
+  <div class="ios-alert-overlay" id="iosConfirmModal" role="alertdialog" aria-modal="true" aria-labelledby="iosAlertTitle" aria-describedby="iosAlertMsg">
+    <div class="ios-alert">
+      <div class="ios-alert-body">
+        <div class="ios-alert-title" id="iosAlertTitle">¿Ir al sitio?</div>
+        <div class="ios-alert-message" id="iosAlertMsg">¿Estás seguro de que deseas entrar a Strangeroses?</div>
+      </div>
+      <div class="ios-alert-actions">
+        <button type="button" class="ios-alert-btn" id="iosCancelBtn">Cancelar</button>
+        <button type="button" class="ios-alert-btn" id="iosConfirmBtn">Confirmar</button>
+      </div>
+    </div>
+  </div>
   <script>
     (function () {
       var modal = document.getElementById('welcomeModal');
       var enterBtn = document.getElementById('welcomeEnterBtn');
-      if (!modal || !enterBtn) return;
+      var confirmModal = document.getElementById('iosConfirmModal');
+      var cancelBtn = document.getElementById('iosCancelBtn');
+      var confirmBtn = document.getElementById('iosConfirmBtn');
+      if (!modal || !enterBtn || !confirmModal || !cancelBtn || !confirmBtn) return;
 
       var params = new URLSearchParams(window.location.search);
       var shouldShow = params.get('ir') === '1';
@@ -1364,7 +1478,16 @@
         document.body.style.overflow = 'hidden';
       }
 
-      function closeWelcome() {
+      function openConfirm() {
+        confirmModal.classList.add('active');
+      }
+
+      function closeConfirm() {
+        confirmModal.classList.remove('active');
+      }
+
+      function enterSite() {
+        confirmModal.classList.remove('active');
         modal.classList.remove('active');
         document.body.style.overflow = '';
         if (window.history && window.history.replaceState) {
@@ -1375,10 +1498,12 @@
         }
       }
 
-      enterBtn.addEventListener('click', closeWelcome);
+      enterBtn.addEventListener('click', openConfirm);
+      cancelBtn.addEventListener('click', closeConfirm);
+      confirmBtn.addEventListener('click', enterSite);
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-          closeWelcome();
+        if (e.key === 'Escape' && confirmModal.classList.contains('active')) {
+          closeConfirm();
         }
       });
     })();
